@@ -3,6 +3,7 @@
 
 from ax.modelbridge.discrete import DiscreteModelBridge
 from ax.modelbridge.factory import (
+    get_botorch,
     get_empirical_bayes_thompson,
     get_factorial,
     get_GPEI,
@@ -42,6 +43,8 @@ class ModelBridgeFactoryTest(TestCase):
             experiment=exp, data=exp.fetch_data(), search_space=exp.search_space
         )
         self.assertIsInstance(gpei, TorchModelBridge)
+        botorch = get_botorch(experiment=exp, data=exp.fetch_data())
+        self.assertIsInstance(botorch, TorchModelBridge)
 
     def test_MTGP(self):
         """Tests MTGP instantiation."""
