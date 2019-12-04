@@ -99,10 +99,12 @@ class KnowledgeGradient(BotorchModel):
                 multi-fidelity optimization.
 
         Returns:
-            2-element tuple containing
+            3-element tuple containing
 
             - (n x d) tensor of generated points.
             - n-tensor of weights for each point.
+            - Dictionary of model-specific metadata for the given
+                generation candidates.
         """
         options = model_gen_options or {}
         acf_options = options.get("acquisition_function_kwargs", {})
