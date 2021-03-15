@@ -49,6 +49,7 @@ class AcquisitionTest(TestCase):
         self.bounds = [(0.0, 10.0), (0.0, 10.0), (0.0, 10.0)]
         self.botorch_acqf_class = DummyACQFClass
         self.objective_weights = torch.tensor([1.0])
+        self.objective_thresholds = None
         self.pending_observations = [
             torch.tensor([[1.0, 3.0, 4.0]]),
             torch.tensor([[2.0, 6.0, 8.0]]),
@@ -62,6 +63,7 @@ class AcquisitionTest(TestCase):
             surrogate=self.surrogate,
             bounds=self.bounds,
             objective_weights=self.objective_weights,
+            objective_thresholds=self.objective_thresholds,
             botorch_acqf_class=self.botorch_acqf_class,
             pending_observations=self.pending_observations,
             outcome_constraints=self.outcome_constraints,
